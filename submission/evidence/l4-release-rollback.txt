@@ -1,0 +1,31 @@
+L4 · Thử phát hành và quay lui
+Tên lab: day16-2a202604020-l4
+Cloud: AWS · Phương thức: Terraform · Region: ap-southeast-2
+
+Mốc ban đầu
+Task definition revision: 1
+Apply complete! Resources: 15 added, 0 changed, 0 destroyed.
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Deployed v1 (sha256:f294ffbee5635ec2e997ff5357a93dab1c3f1614d997030346cf0866e82f5738). Run aws/lab.sh endpoint to get the task URL.
+DAY16_SMOKE {"status": "ok", "version": "v1", "model": "gpt-4.1-mini", "provider": "openai", "request_id": "82d7d2a028aa436c883ff06389e82ca3", "reply": "Theo ghi chú Day 16, triển khai chatbot trên cloud gồm các bước sau:  \n- Đưa image chatbot lên ECR (Elastic Container Registry) để lưu trữ image.  \n- Dùng ECS (Elastic Container Service) để lên lịch chạy dịch vụ chatbot.  \n- Sử dụng Fargate để cung cấp tài nguyên tính toán cho chatbot.  \n- Gửi log của chatbot về CloudWatch để giám sát."}
+2026-12-01T13:29:07.459000+00:00 ecs/chatbot/6b8d9993dad74983af557c7ab88817b7 INFO:     chat_ok request_id=82d7d2a028aa436c883ff06389e82ca3 version=v1 latency_ms=5274 tool_calls=1
+
+Phát hành v2
+Task definition revision: 2
+Apply complete! Resources: 1 added, 1 changed, 1 destroyed.
+Deployed v2 (sha256:f294ffbee5635ec2e997ff5357a93dab1c3f1614d997030346cf0866e82f5738). Run aws/lab.sh endpoint to get the task URL.
+DAY16_SMOKE {"status": "ok", "version": "v2", "model": "gpt-4.1-mini", "provider": "openai", "request_id": "d503f1bca9bc452f97d0626f6a58707b", "reply": "Theo ghi chú Day 16, triển khai chatbot trên cloud gồm các bước chính sau: Dùng ECR để lưu trữ image của ứng dụng, ECS để lên lịch chạy service, Fargate cung cấp tài nguyên tính toán, và CloudWatch nhận log để giám sát. Nếu bạn cần mình giải thích chi tiết từng bước, cứ hỏi nhé!"}
+2026-12-01T13:33:52.497000+00:00 ecs/chatbot/8d9c420e508d4c56841d36601453dcf5 INFO:     chat_ok request_id=d503f1bca9bc452f97d0626f6a58707b version=v2 latency_ms=3694 tool_calls=1
+
+Quay về v1
+Task definition revision: 3
+Apply complete! Resources: 1 added, 1 changed, 1 destroyed.
+Deployed v1 (sha256:f294ffbee5635ec2e997ff5357a93dab1c3f1614d997030346cf0866e82f5738). Run aws/lab.sh endpoint to get the task URL.
+DAY16_SMOKE {"status": "ok", "version": "v1", "model": "gpt-4.1-mini", "provider": "openai", "request_id": "21f5186b97e045bd90374ba0cc20420a", "reply": "Theo ghi chú Day 16, triển khai chatbot trên cloud gồm các bước chính là: dùng ECR để lưu trữ image, ECS để lên lịch dịch vụ, Fargate cung cấp tài nguyên tính toán, và CloudWatch nhận log. Nếu bạn cần thêm chi tiết về các bước cụ thể, bạn có thể hỏi nhé."}
+2026-12-01T13:39:35.418000+00:00 ecs/chatbot/b7a5464841f5498bbc8206d1d6fd3f48 INFO:     chat_ok request_id=21f5186b97e045bd90374ba0cc20420a version=v1 latency_ms=4381 tool_calls=1
+
+Đối chiếu: cả ba giai đoạn có status=ok, phản hồi thật và chat_ok khớp request_id/version.
+Digest sau quay lui trùng digest v1 ban đầu: sha256:f294ffbee5635ec2e997ff5357a93dab1c3f1614d997030346cf0866e82f5738
+Các release dùng cùng mã ứng dụng; APP_VERSION lần lượt là v1, v2, v1.
+ECS sau quay lui: ACTIVE, desired=1, running=1, pending=0, rollout=COMPLETED, failedTasks=0.
+Log CloudWatch ở v2 và lần quay lui được đọc lại để thu đủ sự kiện sau độ trễ hiển thị; giữ nguyên các bản log ban đầu.

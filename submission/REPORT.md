@@ -69,8 +69,12 @@ Kết quả xóa secret dưới đây đã được lược bỏ ARN:
 
 Secret đã được lên lịch xóa theo thời điểm `DeletionDate`. Kiểm tra sau khi thu hồi xác nhận Terraform state còn 0 tài nguyên được quản lý và không còn task chạy. [Bằng chứng thu hồi](evidence/r2-cp4-cleanup.txt).
 
-Access key IAM cũng đã được vô hiệu hóa và xóa sau khi thu hồi tài nguyên.
+Access key IAM dùng cho lượt `r2` đã được thu hồi sau khi dọn tài nguyên.
 
 ## Phần tự chọn hoặc lỗi còn gặp
 
 Lần kiểm chứng API đầu tiên gặp `URLError` do IP của máy gọi ECS không khớp với IP được phép truy cập. Sau khi cập nhật `STUDENT_CIDR` và chạy lại `deploy-tf v1`, Terraform điều chỉnh một quy tắc truy cập và vẫn giữ giới hạn một IP `/32`. Lần kiểm chứng tiếp theo hoàn tất thành công. [Bằng chứng xử lý](evidence/r2-network-fix.txt).
+
+Phần L4 được thực hiện trong lượt riêng `day16-2a202604020-l4` với chuỗi `v1 → v2 → v1`. Cả ba giai đoạn đều có phản hồi API và log `chat_ok` khớp phiên bản, `request_id`. Thử nghiệm giữ nguyên mã ứng dụng và thay đổi `APP_VERSION` theo release; digest sau khi quay lui khớp với `v1` ban đầu. [Bằng chứng L4](evidence/l4-release-rollback.txt).
+
+Sau khi lưu bằng chứng L4, đã thu hồi 18 tài nguyên và lên lịch xóa secret. Kiểm tra độc lập xác nhận không còn task chạy và Terraform state còn 0 tài nguyên được quản lý. [Bằng chứng thu hồi L4](evidence/l4-cleanup.txt). Access key IAM dùng cho L4 đã được xóa sau khi hoàn tất kiểm tra tài nguyên.

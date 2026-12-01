@@ -1,0 +1,69 @@
+L4 · Thu hồi tài nguyên
+Tên lab: day16-2a202604020-l4
+Region: ap-southeast-2
+
+Các lệnh đã chạy:
+./aws/lab.sh destroy-tf
+aws secretsmanager delete-secret --region "$AWS_REGION" --secret-id "$AWS_LLM_SECRET_ARN"
+
+Destroy complete! Resources: 18 destroyed.
+cleanup_ok lab=day16-2a202604020-l4
+
+Đầu ra DeleteSecret (đã bỏ ARN):
+{
+  "Name": "day16/day16-2a202604020-l4/llm-api-key/openai",
+  "DeletionDate": "2026-12-31T20:47:17.595000+07:00"
+}
+
+Kết quả kiểm tra độc lập trên AWS và Terraform state:
+{
+  "vpc": {
+    "ok": true,
+    "result": "InvalidVpcID.NotFound",
+    "error": null
+  },
+  "security_group": {
+    "ok": true,
+    "result": "InvalidGroup.NotFound",
+    "error": null
+  },
+  "ecr_repository": {
+    "ok": true,
+    "result": "RepositoryNotFoundException",
+    "error": null
+  },
+  "execution_role": {
+    "ok": true,
+    "result": "NoSuchEntity",
+    "error": null
+  },
+  "log_group": {
+    "ok": true,
+    "result": "absent"
+  },
+  "ecs_cluster": {
+    "ok": true,
+    "result": [
+      "INACTIVE"
+    ]
+  },
+  "running_tasks": {
+    "ok": true,
+    "result": "no running tasks"
+  },
+  "secret": {
+    "ok": true,
+    "result": {
+      "deletion_scheduled": true
+    }
+  },
+  "terraform_state": {
+    "ok": true,
+    "managed_instances": 0
+  }
+}
+
+Secret đã được lên lịch xóa, chưa xóa vĩnh viễn.
+Access key IAM dùng cho L4 đã được xóa bằng AWS IAM DeleteAccessKey sau khi kiểm tra hoàn tất cleanup. Key được đối chiếu với profile day16-iam trước khi xóa; AWS API trả về thành công.
+
+Kiểm tra sau khi xóa: AWS từ chối xác thực bằng credential của profile day16-iam.
