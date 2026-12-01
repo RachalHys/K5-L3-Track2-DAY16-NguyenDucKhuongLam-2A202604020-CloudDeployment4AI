@@ -1,0 +1,13 @@
+Nguồn: deploy.log
+Apply complete! Resources: 15 added, 0 changed, 0 destroyed.
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Deployed v1 (sha256:f294ffbee5635ec2e997ff5357a93dab1c3f1614d997030346cf0866e82f5738). Run aws/lab.sh endpoint to get the task URL.
+Nguồn: network-fix-deploy.log
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+Deployed v1 (sha256:f294ffbee5635ec2e997ff5357a93dab1c3f1614d997030346cf0866e82f5738). Run aws/lab.sh endpoint to get the task URL.
+
+Trạng thái AWS ECS ghi nhận trước khi dọn:
+status=ACTIVE desired=1 running=1 pending=0 rollout=COMPLETED failedTasks=0
+Task definition revision=1; đã kiểm tra health qua API bên ngoài.
+Loại triển khai ECS: FARGATE.
+Security group: một quy tắc nhận TCP 8080 từ <CALLER_IP>/32.

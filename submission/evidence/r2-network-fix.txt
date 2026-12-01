@@ -1,0 +1,9 @@
+Tên lab: day16-2a202604020-r2
+
+Trước xử lý: 6/6 lần gọi GET /healthz từ bên ngoài bị timeout; health check nội bộ trả HTTP 200.
+
+Xử lý: đặt STUDENT_CIDR bằng IPv4 /32 thực sự dùng khi gọi ECS, sau đó chạy script gốc ./aws/lab.sh deploy-tf v1. Terraform chỉ cập nhật aws_vpc_security_group_ingress_rule.student: 0 added, 1 changed, 0 destroyed. Giữ đúng một quy tắc nhận kết nối từ một IP /32.
+
+Sau xử lý: 6/6 lần gọi GET /healthz trả HTTP 200; verify hoàn tất với mã thoát 0. Log CloudWatch xác nhận các yêu cầu thành công đến từ IP đã cập nhật.
+
+Các lần kiểm tra quan sát được hai IP công cộng. Chưa kiểm tra router nên chưa xác định cơ chế định tuyến của mạng.

@@ -1,0 +1,58 @@
+Tên lab: day16-2a202604020-r2
+Các lệnh đã chạy:
+./aws/lab.sh destroy-tf
+aws secretsmanager delete-secret --region "$AWS_REGION" --secret-id "$AWS_LLM_SECRET_ARN"
+
+Destroy complete! Resources: 18 destroyed.
+cleanup_ok lab=day16-2a202604020-r2
+
+Đầu ra DeleteSecret (đã bỏ ARN):
+{
+  "Name": "day16/day16-2a202604020-r2/llm-api-key/openai",
+  "DeletionDate": "2026-12-31T17:57:50.388000+07:00"
+}
+
+Kết quả kiểm tra độc lập trên AWS và Terraform state:
+{
+  "vpc": {
+    "ok": true,
+    "result": "InvalidVpcID.NotFound",
+    "error": null
+  },
+  "security_group": {
+    "ok": true,
+    "result": "InvalidGroup.NotFound",
+    "error": null
+  },
+  "ecr_repository": {
+    "ok": true,
+    "result": "RepositoryNotFoundException",
+    "error": null
+  },
+  "execution_role": {
+    "ok": true,
+    "result": "NoSuchEntity",
+    "error": null
+  },
+  "log_group": {
+    "ok": true,
+    "result": "absent"
+  },
+  "ecs_cluster": {
+    "ok": true,
+    "result": [
+      "INACTIVE"
+    ]
+  },
+  "running_tasks": {
+    "ok": true,
+    "result": "no running tasks"
+  },
+  "terraform_state": {
+    "ok": true,
+    "managed_instances": 0
+  }
+}
+
+Secret đã được lên lịch xóa, chưa xóa vĩnh viễn.
+Access key IAM: người thực hiện xác nhận đã vô hiệu hóa và xóa sau khi dọn tài nguyên; chưa kiểm tra độc lập qua AWS API.
